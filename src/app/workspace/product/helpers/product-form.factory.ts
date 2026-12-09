@@ -7,6 +7,7 @@ export function createProductForm() {
     price: [0, [Validators.required, Validators.min(0)]],
     category: ['', Validators.required],
     description: [''],
+    tags: [[] as string[], Validators.required],
   });
 }
 
