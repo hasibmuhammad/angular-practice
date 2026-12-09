@@ -72,8 +72,7 @@ export class ProductListContainer implements OnInit {
 
     this.productService.getProducts().subscribe({
       next: (products) => {
-        console.log(products);
-        // this.products = products;
+        this.products = products;
         this.applyFilters();
         this.loading = false;
         this.cdr.detectChanges();
