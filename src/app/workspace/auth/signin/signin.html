@@ -1,0 +1,101 @@
+<div class="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
+  <div class="w-full max-w-md space-y-6">
+    <!-- Logo -->
+    <div class="flex items-center justify-center gap-3">
+      <div class="flex size-10 items-center justify-center rounded-lg bg-gray-900 text-white">
+        <svg lucidePackage class="size-5"></svg>
+      </div>
+      <span class="text-xl font-semibold tracking-tight text-gray-900">Inventory</span>
+    </div>
+
+    <!-- Card -->
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">Sign in</h1>
+        <p class="mt-1 text-sm text-gray-500">Start managing your inventory in minutes.</p>
+      </div>
+
+      <form [formGroup]="signInForm" (submit)="onSubmit()" class="space-y-4">
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10 focus:outline-none"
+            [class.border-red-500]="
+              signInForm.controls.email.touched && signInForm.controls.email.invalid
+            "
+          />
+          @if (signInForm.controls.email.touched && signInForm.controls.email.errors) {
+            <span class="text-xs text-red-500">
+              @if (signInForm.controls.email.hasError('required')) {
+                Email is required.
+              } @else if (signInForm.controls.email.hasError('email')) {
+                Please enter a valid email address.
+              }
+            </span>
+          }
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700"
+            >Password</label
+          >
+
+          <div class="relative">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="new-password"
+              class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-3 text-sm placeholder:text-gray-400 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10 focus:outline-none"
+              [class.border-red-500]="
+                signInForm.controls.password.touched && signInForm.controls.password.invalid
+              "
+            />
+
+            <button
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="showPassword"
+              class="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-gray-400 transition-colors hover:text-gray-700 focus-visible:text-gray-900 focus-visible:outline-none"
+            >
+              @if (showPassword) {
+                <svg lucideEyeOff class="size-4"></svg>
+              } @else {
+                <svg lucideEye class="size-4"></svg>
+              }
+            </button>
+          </div>
+          @if (signInForm.controls.password.touched && signInForm.controls.password.errors) {
+            <span class="text-xs text-red-500">
+              @if (signInForm.controls.password.hasError('required')) {
+                Password is required.
+              } @else if (signInForm.controls.password.hasError('minlength')) {
+                Password must be at least
+                {{ signInForm.controls.password.errors?.['minlength']?.requiredLength }} characters.
+              }
+            </span>
+          }
+        </div>
+        <button
+          type="submit"
+          [disabled]="loading"
+          class="w-full cursor-pointer rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+    </div>
+
+    <p class="text-center text-sm text-gray-500">
+      Don't have an account?
+      <a routerLink="/auth/signup" class="font-semibold text-gray-900 hover:underline">Sign Up</a>
+    </p>
+  </div>
+</div>

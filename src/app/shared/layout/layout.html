@@ -1,0 +1,72 @@
+<div class="flex min-h-screen flex-col bg-gray-50 md:flex-row">
+  <!-- Sidebar -->
+  <aside
+    class="flex w-full shrink-0 flex-col bg-gray-950 px-3 py-5 text-gray-400 md:sticky md:top-0 md:h-screen md:w-64"
+  >
+    <div class="mb-4 flex items-center gap-3 border-b border-white/10 px-3 pb-5">
+      <div class="flex size-9 items-center justify-center rounded-lg bg-white text-gray-950">
+        <svg lucidePackage class="size-5"></svg>
+      </div>
+      <span class="text-lg font-semibold tracking-tight text-white">Inventory</span>
+    </div>
+
+    <p class="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-gray-500">Manage</p>
+
+    <nav class="flex flex-col gap-1">
+      <div routerLinkActive #group="routerLinkActive">
+        <button
+          type="button"
+          (click)="toggleProducts()"
+          [attr.aria-expanded]="productsOpen()"
+          class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-white/40"
+          [class.text-white]="group.isActive"
+        >
+          <svg lucideBoxes class="size-4.5"></svg>
+          <span class="flex-1">Products</span>
+          <svg
+            lucideChevronRight
+            class="size-4 text-gray-500 transition-transform duration-200"
+            [class.rotate-90]="productsOpen()"
+          ></svg>
+        </button>
+
+        <div
+          class="mt-1 ml-5 flex flex-col gap-1 border-l border-white/10 pl-3"
+          [class.hidden]="!productsOpen()"
+        >
+          <a
+            routerLink="/products"
+            routerLinkActive="bg-white/10 text-white"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <svg lucideList class="size-4"></svg>
+            <span>All Products</span>
+          </a>
+          <a
+            routerLink="/products/add"
+            routerLinkActive="bg-white/10 text-white"
+            class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <svg lucidePlus class="size-4"></svg>
+            <span>Add Product</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mt-auto border-t border-white/10 pt-4">
+      <button
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-white/40"
+      >
+        <svg lucideLogOut class="size-4.5"></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="min-w-0 flex-1 p-6 md:p-10">
+    <router-outlet />
+  </main>
+</div>

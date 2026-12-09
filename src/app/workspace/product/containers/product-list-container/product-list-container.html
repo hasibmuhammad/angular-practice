@@ -1,0 +1,11 @@
+<div>
+  <app-product-list
+    [products]="filteredProducts"
+    [loading]="loading"
+    [search]="searchTerm"
+    [category]="category"
+    (deleted)="onDelete($event)"
+    (filterChanged)="onFilterChange($event)"
+  >
+  </app-product-list>
+</div>
