@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   LucideBoxes,
   LucideChevronRight,
@@ -7,7 +7,8 @@ import {
   LucidePackage,
   LucidePlus,
 } from '@lucide/angular';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   imports: [
@@ -26,9 +27,21 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   templateUrl: './layout.html',
 })
 export class Layout {
+  private router = inject(Router);
+  private authService = inject(AuthService);
+
   productsOpen = signal(true);
 
   toggleProducts() {
     this.productsOpen.update((open) => !open);
+  }
+
+  onLogOut() {
+    this.authService.logout().subscribe({
+      next: () => {
+        this.authService.clearSession();
+        this.router.navigate(['/auth/signin']);
+      },
+    });
   }
 }

@@ -1,18 +1,27 @@
 import { Routes } from '@angular/router';
 import { Layout } from './shared/layout/layout';
+import { authGuard, guestGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
-    path: 'auth/signup',
-    loadComponent: () => import('./workspace/auth/signup/signup').then((m) => m.Signup),
-  },
-  {
-    path: 'auth/signin',
-    loadComponent: () => import('./workspace/auth/signin/signin').then((m) => m.SignIn),
+    path: 'auth',
+    canActivate: [guestGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'signin' },
+      {
+        path: 'signin',
+        loadComponent: () => import('./workspace/auth/signin/signin').then((m) => m.SignIn),
+      },
+      {
+        path: 'signup',
+        loadComponent: () => import('./workspace/auth/signup/signup').then((m) => m.Signup),
+      },
+    ],
   },
   {
     path: '',
     component: Layout,
+    canActivateChild: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'products' },
       {
