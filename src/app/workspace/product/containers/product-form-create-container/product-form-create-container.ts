@@ -18,11 +18,18 @@ export class ProductFormCreateContainer {
   form = createProductForm();
   saving = false;
 
+  onTagsChange(tags: string[]) {
+    this.form.controls.tags.setValue(tags);
+    this.form.controls.tags.markAsDirty();
+  }
+
   onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+
+    console.log(this.form.getRawValue());
     this.saving = true;
     this.productService.addProduct(this.form.getRawValue() as IProduct).subscribe({
       next: (response) => {

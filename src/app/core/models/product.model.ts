@@ -4,6 +4,7 @@ export interface IProduct {
   price: number;
   category: string;
   description: string;
+  tags: string[];
 }
 
 export interface IFilter {

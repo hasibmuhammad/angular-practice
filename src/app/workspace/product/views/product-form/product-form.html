@@ -70,6 +70,17 @@
           <p class="text-xs text-red-600">Please choose a category.</p>
         }
       </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-medium text-gray-700" for="tags">Tags</label>
+        <app-multi-select
+          inputId="tags"
+          placeholder="Select tags"
+          [options]="tagOptions"
+          [selected]="form.controls.tags.value"
+          (changed)="onTagsChange.emit($event)"
+        />
+      </div>
     </div>
 
     <!-- Description -->
